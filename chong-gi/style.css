@@ -62,3 +62,20 @@ select { font: 600 15px 'Baloo 2', sans-serif; padding: 8px 10px; border: 3px so
 .btns { flex-wrap: wrap; }
 .btn.play { flex: 1 1 100%; background: #9be28f; }
 .note { margin: 0; font-size: 13px; font-style: italic; color: #b6c6d6; line-height: 1.4; }
+// --- Nút Chạy: tự tăng thời gian ---
+const SL = 'day', BUOC = 1;   // MP1: 'day', 1 | MP2: 'ngay', 1 | MP3: 'gio', 2
+let timer = null;
+function dungChay() { clearInterval(timer); timer = null; $('btnPlay').textContent = '▶ Chạy'; }
+$('btnPlay').onclick = () => {
+  const s = $(SL);
+  if (timer) return dungChay();
+  if (+s.value >= +s.max) s.value = s.min;
+  $('btnPlay').textContent = '⏸ Dừng';
+  timer = setInterval(() => {
+    if (+s.value >= +s.max) return dungChay();
+    s.value = Math.min(+s.max, +s.value + BUOC);
+    s.dispatchEvent(new Event('input'));
+  }, 250);
+};
+const resetCu = $('btnReset').onclick;
+$('btnReset').onclick = () => { dungChay(); resetCu(); };
